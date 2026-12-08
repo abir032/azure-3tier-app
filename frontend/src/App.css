@@ -1,0 +1,10 @@
+.app { max-width: 480px; margin: 40px auto; font-family: system-ui, sans-serif; }
+.status { font-size: 13px; color: #666; }
+form { display: flex; gap: 8px; margin: 16px 0; }
+input { flex: 1; padding: 8px; }
+button { padding: 8px 12px; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #eee; }
+li span { cursor: pointer; }
+li.done span { text-decoration: line-through; color: #999; }
+.error { color: #c00; }
