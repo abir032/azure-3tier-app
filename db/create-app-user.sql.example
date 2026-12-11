@@ -1,0 +1,18 @@
+-- App user for the API. Copy, replace CHANGE_ME with a strong password, run as root:
+--   sudo mariadb < create-app-user.sql
+-- Never commit the filled-in copy.
+--
+-- Host part = where the API connects FROM.
+--   Local dev (API and DB on one machine): 'localhost'
+--   Azure (API on vm-api 10.10.2.10, DB on vm-db): '10.10.2.10'
+--   Use the exact vm-api IP, not a whole subnet: least privilege.
+
+-- Local development
+CREATE USER IF NOT EXISTS 'taskuser'@'localhost' IDENTIFIED BY 'CHANGE_ME';
+GRANT SELECT, INSERT, UPDATE, DELETE ON taskdb.* TO 'taskuser'@'localhost';
+
+-- Azure (run on vm-db instead of the two lines above)
+-- CREATE USER IF NOT EXISTS 'taskuser'@'10.10.2.10' IDENTIFIED BY 'CHANGE_ME';
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON taskdb.* TO 'taskuser'@'10.10.2.10';
+
+FLUSH PRIVILEGES;
